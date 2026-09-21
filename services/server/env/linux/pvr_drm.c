@@ -562,3 +562,5 @@ const struct drm_driver pvr_drm_generic_driver = {
 	.minor = PVRVERSION_MIN,
 	.patchlevel = PVRVERSION_BUILD,
 };
+
+MODULE_DESCRIPTION(PVR_DRM_DRIVER_DESC);
