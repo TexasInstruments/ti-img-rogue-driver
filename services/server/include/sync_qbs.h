@@ -61,23 +61,20 @@ typedef struct _SYNC_QBS_TAG_ SYNC_QBS;
 #if defined(SYNC_QBS_ENABLED)
 PVRSRV_ERROR
 QBSContextCreate(PPVRSRV_DEVICE_NODE psDevNode,
-                 SYNC_QBS_CONTEXT **ppsQBSContext);
+		 SYNC_QBS_CONTEXT **ppsQBSContext);
 
 PVRSRV_ERROR QBSContextDestroy(SYNC_QBS_CONTEXT *psQBSContext);
 
 PVRSRV_ERROR
-QBSAlloc(SYNC_QBS_CONTEXT *psQBSContext,
-         const IMG_CHAR *pszQBSName,
-         SYNC_QBS **ppsQBS);
+QBSAlloc(SYNC_QBS_CONTEXT *psQBSContext, const IMG_CHAR *pszQBSName,
+	 SYNC_QBS **ppsQBS);
 
-void
-QBSDestroy(SYNC_QBS *psQBS);
+void QBSDestroy(SYNC_QBS *psQBS);
 
 IMG_UINT32
 QBSGetFirmwareAddrEnqueue(SYNC_QBS *psQBS);
 
-void
-QBSCCBRollback(SYNC_QBS *psQBS);
+void QBSCCBRollback(SYNC_QBS *psQBS);
 
 IMG_UINT32
 QBSGetEnqueuedCount(SYNC_QBS *psQBS);
@@ -85,9 +82,8 @@ QBSGetEnqueuedCount(SYNC_QBS *psQBS);
 IMG_UINT32
 QBSGetFWAckCount(SYNC_QBS *psQBS);
 #else
-static INLINE PVRSRV_ERROR
-QBSContextCreate(PPVRSRV_DEVICE_NODE psDevNode,
-                 SYNC_QBS_CONTEXT **ppsQBSContext)
+static INLINE PVRSRV_ERROR QBSContextCreate(PPVRSRV_DEVICE_NODE psDevNode,
+					    SYNC_QBS_CONTEXT **ppsQBSContext)
 {
 	PVR_UNREFERENCED_PARAMETER(psDevNode);
 	PVR_UNREFERENCED_PARAMETER(ppsQBSContext);
@@ -99,53 +95,45 @@ static INLINE PVRSRV_ERROR QBSContextDestroy(SYNC_QBS_CONTEXT *psQBSContext)
 {
 	PVR_UNREFERENCED_PARAMETER(psQBSContext);
 
-
 	return PVRSRV_OK;
 }
 
-static INLINE PVRSRV_ERROR
-QBSAlloc(SYNC_QBS_CONTEXT *psQBSContext,
-         const IMG_CHAR *pszQBSName,
-         SYNC_QBS **ppsQBS)
+static INLINE PVRSRV_ERROR QBSAlloc(SYNC_QBS_CONTEXT *psQBSContext,
+				    const IMG_CHAR *pszQBSName,
+				    SYNC_QBS **ppsQBS)
 {
 	PVR_UNREFERENCED_PARAMETER(psQBSContext);
 	PVR_UNREFERENCED_PARAMETER(pszQBSName);
 	PVR_UNREFERENCED_PARAMETER(ppsQBS);
 
-
 	return PVRSRV_OK;
 }
 
-static INLINE void
-QBSDestroy(SYNC_QBS *psQBS)
+static INLINE void QBSDestroy(SYNC_QBS *psQBS)
 {
 	PVR_UNREFERENCED_PARAMETER(psQBS);
 }
 
-static INLINE IMG_UINT32
-QBSGetFirmwareAddrEnqueue(SYNC_QBS *psQBS)
-{
-	PVR_UNREFERENCED_PARAMETER(psQBS);
-
-	return 0;
-}
-
-static INLINE void
-QBSCCBRollback(SYNC_QBS *psQBS)
-{
-	PVR_UNREFERENCED_PARAMETER(psQBS);
-}
-
-static INLINE IMG_UINT32
-QBSGetEnqueuedCount(SYNC_QBS *psQBS)
+static INLINE IMG_UINT32 QBSGetFirmwareAddrEnqueue(SYNC_QBS *psQBS)
 {
 	PVR_UNREFERENCED_PARAMETER(psQBS);
 
 	return 0;
 }
 
-static INLINE IMG_UINT32
-QBSGetFWAckCount(SYNC_QBS *psQBS)
+static INLINE void QBSCCBRollback(SYNC_QBS *psQBS)
+{
+	PVR_UNREFERENCED_PARAMETER(psQBS);
+}
+
+static INLINE IMG_UINT32 QBSGetEnqueuedCount(SYNC_QBS *psQBS)
+{
+	PVR_UNREFERENCED_PARAMETER(psQBS);
+
+	return 0;
+}
+
+static INLINE IMG_UINT32 QBSGetFWAckCount(SYNC_QBS *psQBS)
 {
 	PVR_UNREFERENCED_PARAMETER(psQBS);
 

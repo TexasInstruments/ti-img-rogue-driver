@@ -59,21 +59,16 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  * This allows for not holding of mm vma lock for the whole length of operation.
  */
 
-#define CLFLUSH(ignore_fault, addr) \
-	do { \
-		if (ignore_fault) \
-		{ \
-			asm volatile( \
-			    "1:             \n" \
-			    "clflush %0     \n" \
-			    _ASM_EXTABLE(1b, 2f) \
-			    "2:             \n" \
-			    : "+m" (*(volatile char __force *)addr)); \
-		} \
-		else \
-		{ \
-			clflush(addr); \
-		} \
+#define CLFLUSH(ignore_fault, addr)                                           \
+	do {                                                                  \
+		if (ignore_fault) {                                           \
+			asm volatile("1:             \n"                      \
+				     "clflush %0     \n" _ASM_EXTABLE(        \
+					     1b, 2f) "2:             \n"      \
+				     : "+m"(*(volatile char __force *)addr)); \
+		} else {                                                      \
+			clflush(addr);                                        \
+		}                                                             \
 	} while (0)
 
 static void x86_flush_cache_range(const void *pvStart, const void *pvEnd)
@@ -82,39 +77,37 @@ static void x86_flush_cache_range(const void *pvStart, const void *pvEnd)
 	IMG_BYTE *pbEnd = (IMG_BYTE *)pvEnd;
 	IMG_BYTE *pbBase;
 #if (LINUX_VERSION_CODE < KERNEL_VERSION(5, 0, 0))
-	IMG_BOOL bFromUM = access_ok(VERIFY_READ, (const void __user *)pbStart, pbEnd - pbStart);
+	IMG_BOOL bFromUM = access_ok(VERIFY_READ, (const void __user *)pbStart,
+				     pbEnd - pbStart);
 #else
-	IMG_BOOL bFromUM = access_ok((const void __user *)pbStart, pbEnd - pbStart);
+	IMG_BOOL bFromUM =
+		access_ok((const void __user *)pbStart, pbEnd - pbStart);
 #endif
 
-	pbEnd = (IMG_BYTE *)PVR_ALIGN((uintptr_t)pbEnd,
-	                              (uintptr_t)boot_cpu_data.x86_clflush_size);
+	pbEnd = (IMG_BYTE *)PVR_ALIGN(
+		(uintptr_t)pbEnd, (uintptr_t)boot_cpu_data.x86_clflush_size);
 
 	mb();
 
-	if (bFromUM)
-	{
+	if (bFromUM) {
 		__uaccess_begin();
 	}
 
-	for (pbBase = pbStart; pbBase < pbEnd; pbBase += boot_cpu_data.x86_clflush_size)
-	{
+	for (pbBase = pbStart; pbBase < pbEnd;
+	     pbBase += boot_cpu_data.x86_clflush_size) {
 		CLFLUSH(bFromUM, pbBase);
 	}
 
-	if (bFromUM)
-	{
+	if (bFromUM) {
 		__uaccess_end();
 	}
 
 	mb();
 }
 
-void OSCPUCacheFlushRangeKM(PVRSRV_DEVICE_NODE *psDevNode,
-                            void *pvVirtStart,
-                            void *pvVirtEnd,
-                            IMG_CPU_PHYADDR sCPUPhysStart,
-                            IMG_CPU_PHYADDR sCPUPhysEnd)
+void OSCPUCacheFlushRangeKM(PVRSRV_DEVICE_NODE *psDevNode, void *pvVirtStart,
+			    void *pvVirtEnd, IMG_CPU_PHYADDR sCPUPhysStart,
+			    IMG_CPU_PHYADDR sCPUPhysEnd)
 {
 	PVR_UNREFERENCED_PARAMETER(psDevNode);
 	PVR_UNREFERENCED_PARAMETER(sCPUPhysStart);
@@ -123,11 +116,9 @@ void OSCPUCacheFlushRangeKM(PVRSRV_DEVICE_NODE *psDevNode,
 	x86_flush_cache_range(pvVirtStart, pvVirtEnd);
 }
 
-void OSCPUCacheCleanRangeKM(PVRSRV_DEVICE_NODE *psDevNode,
-                            void *pvVirtStart,
-                            void *pvVirtEnd,
-                            IMG_CPU_PHYADDR sCPUPhysStart,
-                            IMG_CPU_PHYADDR sCPUPhysEnd)
+void OSCPUCacheCleanRangeKM(PVRSRV_DEVICE_NODE *psDevNode, void *pvVirtStart,
+			    void *pvVirtEnd, IMG_CPU_PHYADDR sCPUPhysStart,
+			    IMG_CPU_PHYADDR sCPUPhysEnd)
 {
 	PVR_UNREFERENCED_PARAMETER(psDevNode);
 	PVR_UNREFERENCED_PARAMETER(sCPUPhysStart);
@@ -138,10 +129,9 @@ void OSCPUCacheCleanRangeKM(PVRSRV_DEVICE_NODE *psDevNode,
 }
 
 void OSCPUCacheInvalidateRangeKM(PVRSRV_DEVICE_NODE *psDevNode,
-                                 void *pvVirtStart,
-                                 void *pvVirtEnd,
-                                 IMG_CPU_PHYADDR sCPUPhysStart,
-                                 IMG_CPU_PHYADDR sCPUPhysEnd)
+				 void *pvVirtStart, void *pvVirtEnd,
+				 IMG_CPU_PHYADDR sCPUPhysStart,
+				 IMG_CPU_PHYADDR sCPUPhysEnd)
 {
 	PVR_UNREFERENCED_PARAMETER(psDevNode);
 	PVR_UNREFERENCED_PARAMETER(sCPUPhysStart);
@@ -151,7 +141,8 @@ void OSCPUCacheInvalidateRangeKM(PVRSRV_DEVICE_NODE *psDevNode,
 	x86_flush_cache_range(pvVirtStart, pvVirtEnd);
 }
 
-OS_CACHE_OP_ADDR_TYPE OSCPUCacheOpAddressType(PVRSRV_DEVICE_NODE *psDevNode, PHYS_HEAP_TYPE ePhysHeapType)
+OS_CACHE_OP_ADDR_TYPE OSCPUCacheOpAddressType(PVRSRV_DEVICE_NODE *psDevNode,
+					      PHYS_HEAP_TYPE ePhysHeapType)
 {
 	PVR_UNREFERENCED_PARAMETER(psDevNode);
 	PVR_UNREFERENCED_PARAMETER(ePhysHeapType);

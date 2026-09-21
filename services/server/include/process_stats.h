@@ -65,30 +65,29 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  * PERPID_STATS to be enabled in addition to PHYSHEAP_PERPID_STATS.
  */
 #if defined(PVRSRV_ENABLE_PHYSHEAP_PERPID_STATS) && \
-    defined(PVRSRV_ENABLE_PROCESS_STATS) && \
-    defined(PVRSRV_ENABLE_PERPID_STATS)
+	defined(PVRSRV_ENABLE_PROCESS_STATS) &&     \
+	defined(PVRSRV_ENABLE_PERPID_STATS)
 #define PVRSRV_ENABLE_PHYSHEAP_PERPID_KM_STATS
 #endif
-
 
 /*
  * Memory types which can be tracked...
  */
 typedef enum {
-	PVRSRV_MEM_ALLOC_TYPE_KMALLOC_BYTES,			/* memory allocated by kmalloc() */
-	PVRSRV_MEM_ALLOC_TYPE_VMALLOC_BYTES,			/* memory allocated by vmalloc() */
-	PVRSRV_MEM_ALLOC_TYPE_ALLOC_PT_UMA_PAGED_BYTES,	/* pages allocated from UMA to hold page table information */
-	PVRSRV_MEM_ALLOC_TYPE_VMAP_PT_UMA_BYTES,		/* ALLOC_PT_UMA_PAGED_BYTES mapped to kernel address space */
-	PVRSRV_MEM_ALLOC_TYPE_ALLOC_PT_LMA_PAGED_BYTES,	/* pages allocated from LMA to hold page table information */
-	PVRSRV_MEM_ALLOC_TYPE_IOREMAP_PT_LMA_BYTES,		/* ALLOC_PT_LMA_PAGED_BYTES mapped to kernel address space */
-	PVRSRV_MEM_ALLOC_TYPE_ALLOC_LMA_PAGED_BYTES,	/* pages allocated from LMA */
-	PVRSRV_MEM_ALLOC_TYPE_ALLOC_UMA_PAGES,			/* pages allocated from UMA */
-	PVRSRV_MEM_ALLOC_TYPE_ZOMBIE_LMA_PAGED_BYTES,	/* zombie pages allocated from LMA */
-	PVRSRV_MEM_ALLOC_TYPE_ZOMBIE_UMA_PAGED_BYTES,	/* zombie pages allocated from UMA */
-	PVRSRV_MEM_ALLOC_TYPE_MAP_UMA_LMA_PAGED_BYTES,	/* mapped UMA/LMA pages */
-	PVRSRV_MEM_ALLOC_TYPE_UMA_POOL_PAGES,			/* pages in the page pool */
-	PVRSRV_MEM_ALLOC_TYPE_DMA_BUF_IMPORT_BYTES,		/* dma-buf imports */
-	PVRSRV_MEM_ALLOC_TYPE_DMA_BUF_ZOMBIE_BYTES,		/* dma-buf zombie */
+	PVRSRV_MEM_ALLOC_TYPE_KMALLOC_BYTES, /* memory allocated by kmalloc() */
+	PVRSRV_MEM_ALLOC_TYPE_VMALLOC_BYTES, /* memory allocated by vmalloc() */
+	PVRSRV_MEM_ALLOC_TYPE_ALLOC_PT_UMA_PAGED_BYTES, /* pages allocated from UMA to hold page table information */
+	PVRSRV_MEM_ALLOC_TYPE_VMAP_PT_UMA_BYTES, /* ALLOC_PT_UMA_PAGED_BYTES mapped to kernel address space */
+	PVRSRV_MEM_ALLOC_TYPE_ALLOC_PT_LMA_PAGED_BYTES, /* pages allocated from LMA to hold page table information */
+	PVRSRV_MEM_ALLOC_TYPE_IOREMAP_PT_LMA_BYTES, /* ALLOC_PT_LMA_PAGED_BYTES mapped to kernel address space */
+	PVRSRV_MEM_ALLOC_TYPE_ALLOC_LMA_PAGED_BYTES, /* pages allocated from LMA */
+	PVRSRV_MEM_ALLOC_TYPE_ALLOC_UMA_PAGES, /* pages allocated from UMA */
+	PVRSRV_MEM_ALLOC_TYPE_ZOMBIE_LMA_PAGED_BYTES, /* zombie pages allocated from LMA */
+	PVRSRV_MEM_ALLOC_TYPE_ZOMBIE_UMA_PAGED_BYTES, /* zombie pages allocated from UMA */
+	PVRSRV_MEM_ALLOC_TYPE_MAP_UMA_LMA_PAGED_BYTES, /* mapped UMA/LMA pages */
+	PVRSRV_MEM_ALLOC_TYPE_UMA_POOL_PAGES, /* pages in the page pool */
+	PVRSRV_MEM_ALLOC_TYPE_DMA_BUF_IMPORT_BYTES, /* dma-buf imports */
+	PVRSRV_MEM_ALLOC_TYPE_DMA_BUF_ZOMBIE_BYTES, /* dma-buf zombie */
 
 	/* Must be the last enum... */
 	PVRSRV_MEM_ALLOC_TYPE_COUNT
@@ -101,7 +100,7 @@ PVRSRV_ERROR PVRSRVStatsInitialise(void);
 void PVRSRVStatsDestroy(void);
 void PVRSRVStatsDestroyDI(void);
 
-PVRSRV_ERROR PVRSRVStatsRegisterProcess(IMG_HANDLE* phProcessStats);
+PVRSRV_ERROR PVRSRVStatsRegisterProcess(IMG_HANDLE *phProcessStats);
 
 void PVRSRVStatsDeregisterProcess(IMG_HANDLE hProcessStats);
 
@@ -114,8 +113,7 @@ void PVRSRVStatsDeviceDisconnect(PVRSRV_DEVICE_NODE *psDeviceNode);
  */
 
 void PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE eAllocType,
-                                 size_t uiBytes,
-                                 IMG_PID uiPid);
+				 size_t uiBytes, IMG_PID uiPid);
 
 /*
  * Increases the memory stat for eAllocType. Tracks the allocation size value
@@ -123,13 +121,11 @@ void PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE eAllocType,
  * Pair with PVRSRVStatsDecrMemAllocStatAndUntrack().
  */
 void PVRSRVStatsIncrMemAllocStatAndTrack(PVRSRV_MEM_ALLOC_TYPE eAllocType,
-                                         size_t uiBytes,
-                                         IMG_UINT64 uiCpuVAddr,
-                                         IMG_PID uiPid);
+					 size_t uiBytes, IMG_UINT64 uiCpuVAddr,
+					 IMG_PID uiPid);
 
 void PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE eAllocType,
-                                 size_t uiBytes,
-                                 IMG_PID uiPid);
+				 size_t uiBytes, IMG_PID uiPid);
 
 /*
  * Decrease the memory stat for eAllocType. Takes the allocation size value
@@ -137,179 +133,133 @@ void PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE eAllocType,
  * Pair with PVRSRVStatsIncrMemAllocStatAndTrack().
  */
 void PVRSRVStatsDecrMemAllocStatAndUntrack(PVRSRV_MEM_ALLOC_TYPE eAllocType,
-									IMG_UINT64 uiCpuVAddr);
+					   IMG_UINT64 uiCpuVAddr);
 
 void PVRSRVStatsDeviceMemAllocStatIncr(PVRSRV_DEVICE_NODE *psDeviceNode,
-                                       PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
-                                       PVRSRV_MEM_ALLOC_TYPE eAllocType,
-                                       size_t uiBytes,
-                                       IMG_PID uiPid);
+				       PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
+				       PVRSRV_MEM_ALLOC_TYPE eAllocType,
+				       size_t uiBytes, IMG_PID uiPid);
 
 void PVRSRVStatsDeviceMemAllocStatDecr(PVRSRV_DEVICE_NODE *psDeviceNode,
-                                       PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
-                                       PVRSRV_MEM_ALLOC_TYPE eAllocType,
-                                       size_t uiBytes,
-                                       IMG_PID uiPid);
+				       PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
+				       PVRSRV_MEM_ALLOC_TYPE eAllocType,
+				       size_t uiBytes, IMG_PID uiPid);
 
-void PVRSRVStatsDeviceMemAllocStatZombify(PVRSRV_DEVICE_NODE *psDeviceNode,
-                                          PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
-                                          PVRSRV_MEM_ALLOC_TYPE eAllocType,
-                                          PVRSRV_MEM_ALLOC_TYPE eZombieType,
-                                          size_t uiBytes,
-                                          IMG_PID uiPid);
+void PVRSRVStatsDeviceMemAllocStatZombify(
+	PVRSRV_DEVICE_NODE *psDeviceNode,
+	PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
+	PVRSRV_MEM_ALLOC_TYPE eAllocType, PVRSRV_MEM_ALLOC_TYPE eZombieType,
+	size_t uiBytes, IMG_PID uiPid);
 
 void _PVRSRVStatsAddMemAllocRecord(PVRSRV_DEVICE_NODE *psDeviceNode,
-                                   PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
-                                   PVRSRV_MEM_ALLOC_TYPE eAllocType,
-                                   void *pvCpuVAddr,
-                                   IMG_CPU_PHYADDR sCpuPAddr,
-                                   size_t uiBytes,
-                                   IMG_PID currentPid
-                                   DEBUG_MEMSTATS_PARAMS);
+				   PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
+				   PVRSRV_MEM_ALLOC_TYPE eAllocType,
+				   void *pvCpuVAddr, IMG_CPU_PHYADDR sCpuPAddr,
+				   size_t uiBytes,
+				   IMG_PID currentPid DEBUG_MEMSTATS_PARAMS);
 
 void _PVRSRVStatsRemoveMemAllocRecord(PVRSRV_DEVICE_NODE *psDeviceNode,
-                                      PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
-                                      PVRSRV_MEM_ALLOC_TYPE eAllocType,
-                                      IMG_UINT64 ui64Key,
-                                      IMG_PID currentPid);
+				      PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
+				      PVRSRV_MEM_ALLOC_TYPE eAllocType,
+				      IMG_UINT64 ui64Key, IMG_PID currentPid);
 
-void _PVRSRVStatsTransferMemAllocRecord(PVRSRV_DEVICE_NODE *psDeviceNode,
-                                        PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
-                                        PVRSRV_MEM_ALLOC_TYPE eCurrentType,
-                                        PVRSRV_MEM_ALLOC_TYPE eTargetType,
-                                        IMG_UINT64 ui64Key,
-                                        IMG_PID currentPid
-                                        DEBUG_MEMSTATS_PARAMS);
+void _PVRSRVStatsTransferMemAllocRecord(
+	PVRSRV_DEVICE_NODE *psDeviceNode,
+	PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
+	PVRSRV_MEM_ALLOC_TYPE eCurrentType, PVRSRV_MEM_ALLOC_TYPE eTargetType,
+	IMG_UINT64 ui64Key, IMG_PID currentPid DEBUG_MEMSTATS_PARAMS);
 
 static inline void
-PVRSRVStatsAddMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE eAllocType,
-                             void *pvCpuVAddr,
-                             IMG_CPU_PHYADDR sCpuPAddr,
-                             size_t uiBytes,
-                             IMG_PID uiPid
-                             DEBUG_MEMSTATS_PARAMS)
+PVRSRVStatsAddMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE eAllocType, void *pvCpuVAddr,
+			     IMG_CPU_PHYADDR sCpuPAddr, size_t uiBytes,
+			     IMG_PID uiPid DEBUG_MEMSTATS_PARAMS)
 {
-	_PVRSRVStatsAddMemAllocRecord(NULL,
-	                              0,
-	                              eAllocType,
-	                              pvCpuVAddr,
-	                              sCpuPAddr,
-	                              uiBytes,
-	                              uiPid
-	                              DEBUG_MEMSTATS_ARGS);
+	_PVRSRVStatsAddMemAllocRecord(NULL, 0, eAllocType, pvCpuVAddr,
+				      sCpuPAddr, uiBytes,
+				      uiPid DEBUG_MEMSTATS_ARGS);
 }
 
 static inline void
 PVRSRVStatsAddDeviceMemAllocRecord(PVRSRV_DEVICE_NODE *psDeviceNode,
-                                   PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
-                                   PVRSRV_MEM_ALLOC_TYPE eAllocType,
-                                   void *pvCpuVAddr,
-                                   IMG_CPU_PHYADDR sCpuPAddr,
-                                   size_t uiBytes,
-                                   IMG_PID uiPid
-                                   DEBUG_MEMSTATS_PARAMS)
+				   PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
+				   PVRSRV_MEM_ALLOC_TYPE eAllocType,
+				   void *pvCpuVAddr, IMG_CPU_PHYADDR sCpuPAddr,
+				   size_t uiBytes,
+				   IMG_PID uiPid DEBUG_MEMSTATS_PARAMS)
 {
-	_PVRSRVStatsAddMemAllocRecord(psDeviceNode,
-	                              ui32PhysHeapUsage,
-	                              eAllocType,
-	                              pvCpuVAddr,
-	                              sCpuPAddr,
-	                              uiBytes,
-	                              uiPid
-	                              DEBUG_MEMSTATS_ARGS);
+	_PVRSRVStatsAddMemAllocRecord(psDeviceNode, ui32PhysHeapUsage,
+				      eAllocType, pvCpuVAddr, sCpuPAddr,
+				      uiBytes, uiPid DEBUG_MEMSTATS_ARGS);
 }
 
 #define PVRSRVStatsRemoveMemAllocRecord(_type, _key, _pid) \
 	_PVRSRVStatsRemoveMemAllocRecord(NULL, 0, _type, _key, _pid)
 
-#define PVRSRVStatsRemoveDeviceMemAllocRecord(_devnode, _usage, _type, _key, _pid) \
+#define PVRSRVStatsRemoveDeviceMemAllocRecord(_devnode, _usage, _type, _key, \
+					      _pid)                          \
 	_PVRSRVStatsRemoveMemAllocRecord(_devnode, _usage, _type, _key, _pid)
 
-static inline void
-PVRSRVStatsTransferMemAllocRecord(PVRSRV_MEM_ALLOC_TYPE eCurrentType,
-                                  PVRSRV_MEM_ALLOC_TYPE eTargetType,
-                                  IMG_UINT64 ui64Key,
-                                  IMG_PID uiPid
-                                  DEBUG_MEMSTATS_PARAMS)
+static inline void PVRSRVStatsTransferMemAllocRecord(
+	PVRSRV_MEM_ALLOC_TYPE eCurrentType, PVRSRV_MEM_ALLOC_TYPE eTargetType,
+	IMG_UINT64 ui64Key, IMG_PID uiPid DEBUG_MEMSTATS_PARAMS)
 {
-	_PVRSRVStatsTransferMemAllocRecord(NULL,
-	                                   0,
-	                                   eCurrentType,
-	                                   eTargetType,
-	                                   ui64Key,
-	                                   uiPid
-	                                   DEBUG_MEMSTATS_ARGS);
+	_PVRSRVStatsTransferMemAllocRecord(NULL, 0, eCurrentType, eTargetType,
+					   ui64Key, uiPid DEBUG_MEMSTATS_ARGS);
 }
 
-static inline void
-PVRSRVStatsTransferDeviceMemAllocRecord(PVRSRV_DEVICE_NODE *psDeviceNode,
-                                        PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
-                                        PVRSRV_MEM_ALLOC_TYPE eCurrentType,
-                                        PVRSRV_MEM_ALLOC_TYPE eTargetType,
-                                        IMG_UINT64 ui64Key,
-                                        IMG_PID uiPid
-                                        DEBUG_MEMSTATS_PARAMS)
+static inline void PVRSRVStatsTransferDeviceMemAllocRecord(
+	PVRSRV_DEVICE_NODE *psDeviceNode,
+	PHYS_HEAP_USAGE_FLAGS ui32PhysHeapUsage,
+	PVRSRV_MEM_ALLOC_TYPE eCurrentType, PVRSRV_MEM_ALLOC_TYPE eTargetType,
+	IMG_UINT64 ui64Key, IMG_PID uiPid DEBUG_MEMSTATS_PARAMS)
 {
-	_PVRSRVStatsTransferMemAllocRecord(psDeviceNode,
-	                                   ui32PhysHeapUsage,
-	                                   eCurrentType,
-	                                   eTargetType,
-	                                   ui64Key,
-	                                   uiPid
-	                                   DEBUG_MEMSTATS_ARGS);
+	_PVRSRVStatsTransferMemAllocRecord(psDeviceNode, ui32PhysHeapUsage,
+					   eCurrentType, eTargetType, ui64Key,
+					   uiPid DEBUG_MEMSTATS_ARGS);
 }
 
-void
-PVRSRVStatsIncrMemAllocPoolStat(size_t uiBytes);
+void PVRSRVStatsIncrMemAllocPoolStat(size_t uiBytes);
 
-void
-PVRSRVStatsDecrMemAllocPoolStat(size_t uiBytes);
+void PVRSRVStatsDecrMemAllocPoolStat(size_t uiBytes);
 
 PVRSRV_ERROR
 PVRSRVStatsUpdateOOMStat(CONNECTION_DATA *psConnection,
-						  PVRSRV_DEVICE_NODE *psDeviceNode,
-						  IMG_UINT32 ui32OOMStatType,
-						  IMG_PID pidOwner);
+			 PVRSRV_DEVICE_NODE *psDeviceNode,
+			 IMG_UINT32 ui32OOMStatType, IMG_PID pidOwner);
 
-void PVRSRVStatsUpdateRenderContextStats(PVRSRV_DEVICE_NODE *psDeviceNode,
-										 IMG_UINT32 ui32TotalNumPartialRenders,
-										 IMG_UINT32 ui32TotalNumOutOfMemory,
-										 IMG_UINT32 ui32TotalTAStores,
-										 IMG_UINT32 ui32Total3DStores,
-										 IMG_UINT32 ui32TotalCDMStores,
-										 IMG_UINT32 ui32TotalTDMStores,
-										 IMG_UINT32 ui32NumRayStores,
-										 IMG_PID owner);
+void PVRSRVStatsUpdateRenderContextStats(
+	PVRSRV_DEVICE_NODE *psDeviceNode, IMG_UINT32 ui32TotalNumPartialRenders,
+	IMG_UINT32 ui32TotalNumOutOfMemory, IMG_UINT32 ui32TotalTAStores,
+	IMG_UINT32 ui32Total3DStores, IMG_UINT32 ui32TotalCDMStores,
+	IMG_UINT32 ui32TotalTDMStores, IMG_UINT32 ui32NumRayStores,
+	IMG_PID owner);
 
 void PVRSRVStatsUpdateZSBufferStats(PVRSRV_DEVICE_NODE *psDeviceNode,
-									IMG_UINT32 ui32NumReqByApp,
-									IMG_UINT32 ui32NumReqByFW,
-									IMG_PID owner);
+				    IMG_UINT32 ui32NumReqByApp,
+				    IMG_UINT32 ui32NumReqByFW, IMG_PID owner);
 
 void PVRSRVStatsUpdateFreelistStats(PVRSRV_DEVICE_NODE *psDeviceNode,
-									IMG_UINT32 ui32NumGrowReqByApp,
-									IMG_UINT32 ui32NumGrowReqByFW,
-									IMG_UINT32 ui32InitFLPages,
-									IMG_UINT32 ui32NumHighPages,
-									IMG_PID    ownerPid);
+				    IMG_UINT32 ui32NumGrowReqByApp,
+				    IMG_UINT32 ui32NumGrowReqByFW,
+				    IMG_UINT32 ui32InitFLPages,
+				    IMG_UINT32 ui32NumHighPages,
+				    IMG_PID ownerPid);
 #if defined(PVRSRV_ENABLE_CACHEOP_STATS)
 void PVRSRVStatsUpdateCacheOpStats(PVRSRV_CACHE_OP uiCacheOp,
 #if defined(PVRSRV_ENABLE_GPU_MEMORY_INFO) && defined(DEBUG)
-								   IMG_DEV_VIRTADDR sDevVAddr,
-								   IMG_DEV_PHYADDR sDevPAddr,
+				   IMG_DEV_VIRTADDR sDevVAddr,
+				   IMG_DEV_PHYADDR sDevPAddr,
 #endif
-								   IMG_DEVMEM_SIZE_T uiOffset,
-								   IMG_DEVMEM_SIZE_T uiSize,
-								   IMG_UINT64 ui64ExecuteTimeMs,
-								   IMG_BOOL bUserModeFlush,
-								   IMG_PID ownerPid);
+				   IMG_DEVMEM_SIZE_T uiOffset,
+				   IMG_DEVMEM_SIZE_T uiSize,
+				   IMG_UINT64 ui64ExecuteTimeMs,
+				   IMG_BOOL bUserModeFlush, IMG_PID ownerPid);
 #endif
 
 /* Functions used for calculating the memory usage statistics of a process */
-PVRSRV_ERROR PVRSRVFindProcessMemStats(IMG_PID pid,
-                                       IMG_UINT32 ui32ArrSize,
-                                       IMG_BOOL bAllProcessStats,
-                                       IMG_UINT64 *pui64MemoryStats);
+PVRSRV_ERROR PVRSRVFindProcessMemStats(IMG_PID pid, IMG_UINT32 ui32ArrSize,
+				       IMG_BOOL bAllProcessStats,
+				       IMG_UINT64 *pui64MemoryStats);
 
 typedef struct {
 	IMG_UINT32 ui32Pid;
@@ -317,9 +267,9 @@ typedef struct {
 	IMG_UINT64 ui64GraphicsMemUsage;
 } PVRSRV_PER_PROCESS_MEM_USAGE;
 
-PVRSRV_ERROR PVRSRVGetProcessMemUsage(IMG_UINT64 *pui64TotalMem,
-                                      IMG_UINT32 *pui32NumberOfLivePids,
-                                      PVRSRV_PER_PROCESS_MEM_USAGE **ppsPerProcessMemUsageData);
+PVRSRV_ERROR PVRSRVGetProcessMemUsage(
+	IMG_UINT64 *pui64TotalMem, IMG_UINT32 *pui32NumberOfLivePids,
+	PVRSRV_PER_PROCESS_MEM_USAGE **ppsPerProcessMemUsageData);
 
 #if defined(PVRSRV_ENABLE_PHYSHEAP_PERPID_KM_STATS)
 typedef struct {
@@ -337,8 +287,9 @@ typedef struct {
 @Output         psUsage         The returned physheap values
 @Return         PVRSRV_OK if successful, else a PVRSRV_ERROR value
 */ /**************************************************************************/
-PVRSRV_ERROR PVRSRVProcessPhysHeapUsageGet(PVRSRV_DEVICE_NODE *psDeviceNode,
-                                           PVRSRV_PHYSHEAP_PER_PROCESS_MEM_USAGE *psUsage);
+PVRSRV_ERROR
+PVRSRVProcessPhysHeapUsageGet(PVRSRV_DEVICE_NODE *psDeviceNode,
+			      PVRSRV_PHYSHEAP_PER_PROCESS_MEM_USAGE *psUsage);
 
 /*************************************************************************/ /*!
 @Function       PVRSRVPhysHeapPerProcessMemUsageStatGet
@@ -350,9 +301,9 @@ PVRSRV_ERROR PVRSRVProcessPhysHeapUsageGet(PVRSRV_DEVICE_NODE *psDeviceNode,
 @Input          ePhysHeap   The physheap to query against.
 @Return         The number of bytes allocated in the specified physical heap.
 */ /**************************************************************************/
-static inline
-IMG_UINT64 PVRSRVPhysHeapPerProcessMemUsageStatGet(PVRSRV_PHYSHEAP_PER_PROCESS_MEM_USAGE *psUsage,
-                                                   PVRSRV_PHYS_HEAP ePhysHeap)
+static inline IMG_UINT64 PVRSRVPhysHeapPerProcessMemUsageStatGet(
+	PVRSRV_PHYSHEAP_PER_PROCESS_MEM_USAGE *psUsage,
+	PVRSRV_PHYS_HEAP ePhysHeap)
 {
 	PVR_ASSERT(psUsage != NULL);
 	PVR_ASSERT(ePhysHeap > PVRSRV_PHYS_HEAP_DEFAULT);
