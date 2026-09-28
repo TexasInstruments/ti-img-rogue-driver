@@ -347,9 +347,10 @@ static PVRSRV_ERROR PostPowerState(IMG_HANDLE hSysData,
 }
 
 #if defined(SUPPORT_ARM_ARCH_TIMER)
-static IMG_UINT64 ReadArchTimer(void *)
+static IMG_UINT64 ReadArchTimer(IMG_HANDLE hSysData)
 {
-       return arch_timer_read_counter();
+	PVR_UNREFERENCED_PARAMETER(hSysData);
+	return arch_timer_read_counter();
 }
 #endif
 
